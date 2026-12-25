@@ -1,6 +1,10 @@
 <Solution>
+  <Folder Name="/samples/">
+    <Project Path="samples/HelloLilith/HelloLilith.csproj" />
+  </Folder>
   <Folder Name="/src/" />
   <Folder Name="/src/Core/">
     <Project Path="src/Core/Lilith.Abstractions/Lilith.Abstractions.csproj" />
+    <Project Path="src/Core/Lilith.Discovery/Lilith.Discovery.csproj" />
   </Folder>
 </Solution>
