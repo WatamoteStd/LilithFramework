@@ -1,17 +1,21 @@
 ﻿
-Type type = typeof(ChatModule);
 
-Console.WriteLine(type.Name);
+using System.Reflection;
+using Lilith.Abstractions;
+using Lilith.Discovery;
 
-foreach(var attr in type.CustomAttributes)
+var assembly = Assembly.GetExecutingAssembly();
+
+var discoverModules = ModuleDiscovery.Discover(assembly);
+
+foreach(var m in discoverModules)
 {
-
-    Console.WriteLine($"[Attribute] TYPE : {attr.AttributeType}");
-    Console.WriteLine($"[Attribute] CONSTRUCTOR ARGS LIST : {attr.ConstructorArguments}");
-    foreach(var name in attr.ConstructorArguments)
+    if(!typeof(ILilithModule).IsAssignableFrom(m.ImplementationType))
+        continue;
+    
+    ILilithModule? module = Activator.CreateInstance(m.ImplementationType) as ILilithModule;
+    if(module is not null)
     {
-        Console.WriteLine($"[Attribute : Layer 1] type : {name.ArgumentType}");
-        Console.WriteLine($"[Attribute : Layer 1] value : {name.Value}");
+        Console.WriteLine($"Module[{m.Descriptor.Id}] : {module.ToString()}");
     }
-
 }

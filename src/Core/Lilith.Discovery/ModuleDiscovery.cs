@@ -8,24 +8,44 @@ namespace Lilith.Discovery;
 public static class ModuleDiscovery
 {
     
-    public static ModuleDescriptor? Discover(Type type)
+    public static DiscoveredModule? Discover(Type type)
     {
         
         var module = type.GetCustomAttribute<LilithModuleAttribute>();
         if(module is null)
             return null;
 
-        List<string> requires = [];
-        List<string> provides = [];
+        List<string> required = new();
+        List<string> provides = new();
 
         var req = type.GetCustomAttributes<RequiresAttribute>();
-        foreach(var r in req) requires.Add(r.Capability);
+        foreach(var r in req) required.Add(r.Capability);
 
         var pro = type.GetCustomAttributes<ProvidesAttribute>();
         foreach(var p in pro) provides.Add(p.Capability);
 
-        return new ModuleDescriptor(module.Id, requires.ToImmutableArray(), provides.ToImmutableArray());
+        var descr = new ModuleDescriptor(module.Id, required.ToImmutableArray(), provides.ToImmutableArray());
+
+        return new DiscoveredModule(descr, type);
 
     }
+
+    public static ImmutableArray<DiscoveredModule> Discover(Assembly assembly)
+    {
+        List<DiscoveredModule> discoveredModules = new();
+        
+        Type[] types = assembly.GetTypes();
+
+        foreach(var t in types)
+        {
+            var desc = Discover(t);
+            if(desc is not null) discoveredModules.Add(desc);
+        }
+
+
+        return discoveredModules.ToImmutableArray();
+
+    }
+
 
 }

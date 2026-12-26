@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Core\Lilith.Abstractions\Lilith.Abstractions.csproj" />
+    <ProjectReference Include="..\..\src\Core\Lilith.Discovery\Lilith.Discovery.csproj" />
   </ItemGroup>
 
   <PropertyGroup>
